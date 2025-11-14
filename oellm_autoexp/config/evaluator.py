@@ -9,7 +9,7 @@ from . import schema
 from ..backends.base import BaseBackend
 from ..monitor.policy import BaseRestartPolicy
 from ..monitor.watcher import BaseMonitor
-from ..slurm.client import BaseSlurmClient, FakeSlurmClientConfig
+from ..slurm.client import BaseSlurmClient, SlurmClientConfig
 
 
 @dataclass(kw_only=True)
@@ -47,7 +47,7 @@ def evaluate(root: schema.RootConfig) -> RuntimeConfig:
         policy = policy_cfg.implementation.instantiate(schema.RestartPolicyInterface)
         policies[policy_cfg.mode] = policy
 
-    client_cfg = root.slurm.client or FakeSlurmClientConfig()
+    client_cfg = root.slurm.client or SlurmClientConfig()
     slurm_client = client_cfg.instantiate(schema.SlurmClientInterface)
     slurm_client.configure(root.slurm)
 
